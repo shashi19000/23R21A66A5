@@ -1,0 +1,101 @@
+:root{
+  --bg:#f0f2f7;
+  --card:#ffffff;
+  --accent:#4CAF50;
+  --muted:#8a8f98;
+  --sent:#dcf8c6;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:var(--bg);color:#111}
+.chat-app{
+  width:100%;
+  max-width:420px;
+  height:90vh;
+  margin:4vh auto;
+  display:flex;
+  flex-direction:column;
+  border-radius:12px;
+  overflow:hidden;
+  background:linear-gradient(#fff,#fff);
+  box-shadow:0 6px 22px rgba(15,20,30,0.1);
+  border:1px solid rgba(0,0,0,0.04);
+}
+
+/* header */
+.chat-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:12px 14px;
+  background:var(--accent);
+  color:#fff;
+}
+.chat-header .title{font-weight:600}
+.chat-header .actions button{
+  background:rgba(255,255,255,0.18);
+  border:none;color:#fff;padding:6px 10px;border-radius:8px;cursor:pointer;
+}
+.chat-header .actions button:hover{opacity:.95}
+
+/* main chat area */
+.chat-main{
+  flex:1;
+  padding:12px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  overflow-y:auto;
+  background:linear-gradient(180deg,#e9efe8 0,#e5ddd5 100%);
+}
+
+/* message bubbles */
+.message{
+  display:inline-flex;
+  max-width:78%;
+  padding:8px 12px;
+  border-radius:16px;
+  line-height:1.2;
+  word-wrap:break-word;
+  position:relative;
+  box-shadow:0 1px 0 rgba(0,0,0,0.02);
+  gap:6px;
+}
+.row{display:flex;align-items:flex-end;gap:8px}
+.received{background:#fff;align-self:flex-start;border-radius:16px}
+.sent{background:var(--sent);align-self:flex-end;border-radius:16px}
+.meta{display:block;font-size:11px;color:var(--muted);margin-top:6px;text-align:right}
+.avatar{
+  width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+  font-size:14px;background:rgba(0,0,0,0.06)
+}
+
+/* input area */
+.chat-input-area{
+  display:flex;
+  gap:8px;
+  padding:10px;
+  border-top:1px solid rgba(0,0,0,0.06);
+  background:var(--card);
+}
+#messageInput{
+  flex:1;
+  resize:vertical;
+  min-height:44px;
+  max-height:120px;
+  padding:8px 10px;
+  border-radius:8px;
+  border:1px solid rgba(0,0,0,0.08);
+  outline:none;
+  font-size:14px;
+}
+#sendBtn{
+  background:var(--accent);
+  color:#fff;border:none;padding:8px 14px;border-radius:8px;cursor:pointer;
+}
+#sendBtn:active{transform:translateY(1px)}
+.empty-note{color:var(--muted);text-align:center;padding:12px;font-size:14px}
+@media (max-width:420px){
+  .chat-app{height:100vh;border-radius:0}
+  .chat-header .title{font-size:16px}
+}

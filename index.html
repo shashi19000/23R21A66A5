@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Simple Chat Module</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="chat-app">
+    <header class="chat-header">
+      <div class="title">💬 Chat Module</div>
+      <div class="actions">
+        <button id="clearBtn" title="Clear chat">Clear</button>
+      </div>
+    </header>
+
+    <main class="chat-main" id="chatMain" aria-live="polite">
+      <!-- messages injected here -->
+    </main>
+
+    <div class="chat-input-area">
+      <textarea id="messageInput" placeholder="Type a message. Press Enter to send, Shift+Enter for newline"></textarea>
+      <button id="sendBtn">Send</button>
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
